@@ -153,11 +153,20 @@ namespace MetaFrm.Razor
                                         }
 
                                     }
-                                    catch (Exception)
+                                    catch (Exception ex)
                                     {
+                                        Factory.Logger.Error(ex, "Error while Login.OnAfterRenderAsync() AutoLogin");
+
                                         if (this.IsLoadAutoFocus)
                                         {
-                                            ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "password");
+                                            try
+                                            {
+                                                ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "password");
+                                            }
+                                            catch (Exception ex1)
+                                            {
+                                                Factory.Logger.Error(ex1, "Error while Login.OnAfterRenderAsync() AutoLogin ElementFocus password");
+                                            }
                                         }
                                     }
                                 else
@@ -165,11 +174,25 @@ namespace MetaFrm.Razor
                                     if (this.IsLoadAutoFocus)
                                         if (!string.IsNullOrEmpty(this.LoginViewModel.Email))
                                         {
-                                            ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "password");
+                                            try
+                                            {
+                                                ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "password");
+                                            }
+                                            catch (Exception ex)
+                                            {
+                                                Factory.Logger.Error(ex, "Error while Login.OnAfterRenderAsync() IsLoadAutoFocus ElementFocus password");
+                                            }
                                         }
                                         else
                                         {
-                                            ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "email");
+                                            try
+                                            {
+                                                ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "email");
+                                            }
+                                            catch (Exception ex)
+                                            {
+                                                Factory.Logger.Error(ex, "Error while Login.OnAfterRenderAsync() IsLoadAutoFocus ElementFocus email");
+                                            }
                                         }
                                 }
                             }
@@ -178,11 +201,25 @@ namespace MetaFrm.Razor
                                 if (this.IsLoadAutoFocus)
                                     if (!string.IsNullOrEmpty(this.LoginViewModel.Email))
                                     {
-                                        ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "password");
+                                        try
+                                        {
+                                            ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "password");
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            Factory.Logger.Error(ex, "Error while Login.OnAfterRenderAsync() IsLoadAutoFocus ElementFocus password");
+                                        }
                                     }
                                     else
                                     {
-                                        ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "email");
+                                        try
+                                        {
+                                            ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "email");
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            Factory.Logger.Error(ex, "Error while Login.OnAfterRenderAsync() IsLoadAutoFocus ElementFocus email");
+                                        }
                                     }
                             }
                         }
@@ -190,7 +227,14 @@ namespace MetaFrm.Razor
                         {
                             if (this.IsLoadAutoFocus)
                             {
-                                ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "email");
+                                try
+                                {
+                                    ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "email");
+                                }
+                                catch (Exception ex)
+                                {
+                                    Factory.Logger.Error(ex, "Error while Login.OnAfterRenderAsync() IsLoadAutoFocus ElementFocus email");
+                                }
                             }
                         }
                     }
@@ -296,7 +340,14 @@ namespace MetaFrm.Razor
 
             if (this.IsLoadAutoFocus)
             {
-                ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "password");
+                try
+                {
+                    ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "password");
+                }
+                catch (Exception ex)
+                {
+                    Factory.Logger.Error(ex, "Error while Login.OnClickFunctionAsync() IsLoadAutoFocus ElementFocus password");
+                }
             }
         }
 
@@ -325,7 +376,14 @@ namespace MetaFrm.Razor
         {
             if (args.Key == "Enter" && !string.IsNullOrEmpty(this.LoginViewModel.Email))
             {
-                ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "password");
+                try
+                {
+                    ValueTask? _ = this.JSRuntime?.InvokeVoidAsync("ElementFocus", "password");
+                }
+                catch (Exception ex)
+                {
+                    Factory.Logger.Error(ex, "Error while Login.EmailKeydown()");
+                }
             }
 
             if (this.EditContext != null)
